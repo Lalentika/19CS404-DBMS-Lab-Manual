@@ -1,129 +1,232 @@
-# Experiment 5: Subqueries and Views
+# Experiment 6: Joins
 
 ## AIM
-To study and implement subqueries and views.
+To study and implement different types of joins.
 
 ## THEORY
 
-### Subqueries
-A subquery is a query inside another SQL query and is embedded in:
-- WHERE clause
-- HAVING clause
-- FROM clause
+SQL Joins are used to combine records from two or more tables based on a related column.
 
-**Types:**
-- **Single-row subquery**:
-  Sub queries can also return more than one value. Such results should be made use along with the operators in and any.
-- **Multiple-row subquery**:
-  Here more than one subquery is used. These multiple sub queries are combined by means of ‘and’ & ‘or’ keywords.
-- **Correlated subquery**:
-  A subquery is evaluated once for the entire parent statement whereas a correlated Sub query is evaluated once per row processed by the parent statement.
+### 1. INNER JOIN
+Returns records with matching values in both tables.
 
-**Example:**
+**Syntax:**
 ```sql
-SELECT * FROM employees
-WHERE salary > (SELECT AVG(salary) FROM employees);
-```
-### Views
-A view is a virtual table based on the result of an SQL SELECT query.
-**Create View:**
-```sql
-CREATE VIEW view_name AS
-SELECT column1, column2 FROM table_name WHERE condition;
-```
-**Drop View:**
-```sql
-DROP VIEW view_name;
+SELECT columns
+FROM table1
+INNER JOIN table2
+ON table1.column = table2.column;
 ```
 
-**Question 1**
+### 2. LEFT JOIN
+Returns all records from the left table, and matched records from the right.
 
-<img width="1158" height="873" alt="image" src="https://github.com/user-attachments/assets/3a8bfd62-5720-4be2-9d1b-578358435aab" />
+**Syntax:**
 
-**Output:**
+```sql
+SELECT columns
+FROM table1
+LEFT JOIN table2
+ON table1.column = table2.column;
+```
+### 3. RIGHT JOIN
+Returns all records from the right table, and matched records from the left.
 
-<img width="1156" height="282" alt="image" src="https://github.com/user-attachments/assets/a5814a38-2b00-4747-8636-193e241980ba" />
+**Syntax:**
 
-**Question 2**
+```sql
+SELECT columns
+FROM table1
+RIGHT JOIN table2
+ON table1.column = table2.column;
+```
+### 4. FULL OUTER JOIN
+Returns all records when there is a match in either left or right table.
 
-<img width="1308" height="815" alt="image" src="https://github.com/user-attachments/assets/ee59522a-408b-409d-bf17-36d11d5aa484" />
+**Syntax:**
 
+```sql
+SELECT columns
+FROM table1
+FULL OUTER JOIN table2
+ON table1.column = table2.column;
+```
 
-**Output:**
+## Question 1:
 
-<img width="773" height="372" alt="image" src="https://github.com/user-attachments/assets/58f5dd4f-bc2d-47e6-a22a-97ee25df21cd" />
+Display employee names along with their department names using INNER JOIN.
 
-**Question 3**
+```
+SELECT employees.employee_name, departments.department_name
+FROM employees
+INNER JOIN departments
+ON employees.department_id = departments.department_id;
+```
 
-<img width="1110" height="823" alt="image" src="https://github.com/user-attachments/assets/b9bf16f4-26bd-4bdc-9e46-e621b38a190a" />
-
-
-**Output:**
-
-<img width="771" height="453" alt="image" src="https://github.com/user-attachments/assets/3d24ad8c-1b86-45ac-9499-76a552c2b30a" />
-
-**Question 4**
-
-<img width="1152" height="791" alt="image" src="https://github.com/user-attachments/assets/960fb121-be70-4a5f-949f-e28a755dc958" />
-
-
-**Output:**
-
-<img width="911" height="450" alt="image" src="https://github.com/user-attachments/assets/2eb25d6e-5ef4-499e-a512-633756e500bc" />
-
-**Question 5**
-
-<img width="1162" height="782" alt="image" src="https://github.com/user-attachments/assets/9ae4702d-871b-4860-9519-9b659ac2fcfc" />
-
-
-**Output:**
-
-<img width="947" height="487" alt="image" src="https://github.com/user-attachments/assets/b7cfccf1-8a2c-431f-a50b-c3806642d604" />
-
-**Question 6**
-
-<img width="1201" height="823" alt="image" src="https://github.com/user-attachments/assets/1435a4ac-4801-49c2-b011-0fd6b4c04290" />
-
-
-**Output:**
-
-<img width="1252" height="350" alt="image" src="https://github.com/user-attachments/assets/5abd6def-8255-4af8-b060-ec42ad869e0a" />
-
-**Question 7**
-
-<img width="1030" height="752" alt="image" src="https://github.com/user-attachments/assets/b68eb6ea-5473-40f4-890a-e453f703b606" />
-
-**Output:**
-
-<img width="727" height="440" alt="image" src="https://github.com/user-attachments/assets/b5913588-c14e-4b3e-bd69-74cb1c9bd0ba" />
-
-**Question 8**
-
- <img width="1252" height="717" alt="image" src="https://github.com/user-attachments/assets/779184d1-f1ed-4d93-a4b8-7797b68cc7d9" />
+## Output:
 
 
-**Output:**
-
-<img width="1222" height="365" alt="image" src="https://github.com/user-attachments/assets/e3da23bc-44fd-4949-9424-abf75c91bd0f" />
-
-**Question 9**
-
-<img width="1282" height="715" alt="image" src="https://github.com/user-attachments/assets/ea3b6034-f2b7-4d2f-a5ea-722c596d2971" />
+<img width="950" height="386" alt="image" src="https://github.com/user-attachments/assets/9f5794a8-0c5b-4862-9242-4b1204ed8c33" />
 
 
-**Output:**
+## Question 2:
 
-<img width="923" height="370" alt="image" src="https://github.com/user-attachments/assets/19a228b7-642e-42fe-98de-9847830205a9" />
+Display all employees along with their department names using LEFT JOIN.
 
-**Question 10**
+```
+SELECT employees.employee_name, departments.department_name
+FROM employees
+LEFT JOIN departments
+ON employees.department_id = departments.department_id;
+```
 
-<img width="1157" height="817" alt="image" src="https://github.com/user-attachments/assets/699ba997-012e-4b73-9f4e-9bc25b1d72ef" />
-
-**Output:**
-
-<img width="1277" height="503" alt="image" src="https://github.com/user-attachments/assets/eb286bc0-c263-44b5-ae46-1f549058eeec" />
+## Output:
 
 
+<img width="967" height="402" alt="image" src="https://github.com/user-attachments/assets/159b364d-3943-4e4b-8d52-c84b91c1afc6" />
 
-## RESULT
-Thus, the SQL queries to implement subqueries and views have been executed successfully.
+
+## Question 3:
+Display all departments along with the employees working in them using RIGHT JOIN.
+
+```
+SELECT employees.employee_name, departments.department_name
+FROM employees
+RIGHT JOIN departments
+ON employees.department_id = departments.department_id;
+```
+
+
+## Output:
+
+
+<img width="940" height="382" alt="image" src="https://github.com/user-attachments/assets/1d610801-f2fa-4ad6-8473-6b255f501deb" />
+
+
+## Question 4:
+
+Display all employees and departments using FULL OUTER JOIN.
+
+```
+SELECT employees.employee_name, departments.department_name
+FROM employees
+FULL OUTER JOIN departments
+ON employees.department_id = departments.department_id;
+```
+
+## Output:
+
+
+<img width="941" height="455" alt="image" src="https://github.com/user-attachments/assets/04f8a803-0425-4272-a38d-8ff1029131a9" />
+
+
+## Question 5:
+
+Display employee names, department names, and salaries using INNER JOIN.
+
+```
+SELECT employees.employee_name,
+       departments.department_name,
+       employees.salary
+FROM employees
+INNER JOIN departments
+ON employees.department_id = departments.department_id;
+```
+
+## Output:
+
+
+<img width="956" height="448" alt="image" src="https://github.com/user-attachments/assets/4aa64350-f464-468d-95fd-abc7273b160e" />
+
+
+## Question 6:
+
+Display employees who are assigned to a department.
+
+```
+SELECT employees.employee_name, departments.department_name
+FROM employees
+INNER JOIN departments
+ON employees.department_id = departments.department_id;
+```
+## Output:
+
+
+<img width="977" height="432" alt="image" src="https://github.com/user-attachments/assets/8b97fe04-e8c6-4c97-809c-86641ab5a655" />
+
+
+## Question 7:
+
+Display all employees, including employees who are not assigned to any department
+
+```
+SELECT employees.employee_name, departments.department_name
+FROM employees
+LEFT JOIN departments
+ON employees.department_id = departments.department_id;
+```
+
+## Output:
+
+
+<img width="922" height="441" alt="image" src="https://github.com/user-attachments/assets/d4699d21-53fa-4558-a551-e21de6a4268b" />
+
+
+## Question 8:
+
+Display all departments, including departments that have no employees.
+
+```
+SELECT departments.department_name, employees.employee_name
+FROM employees
+RIGHT JOIN departments
+ON employees.department_id = departments.department_id;
+```
+
+## Output:
+
+
+<img width="931" height="437" alt="image" src="https://github.com/user-attachments/assets/bf09c66f-2f13-4288-a007-158069b7d8b4" />
+
+
+## Question 9:
+
+Display the employee name, department name, and salary for employees earning more than 50,000.
+
+```
+SELECT employees.employee_name,
+       departments.department_name,
+       employees.salary
+FROM employees
+INNER JOIN departments
+ON employees.department_id = departments.department_id
+WHERE employees.salary > 50000;
+```
+
+## Output:
+
+
+<img width="885" height="385" alt="image" src="https://github.com/user-attachments/assets/dfe76b01-41d0-40ad-bb47-9a2d626c8ca5" />
+
+
+## Question 10:
+Display the number of employees in each department using JOIN and GROUP BY.
+
+```
+SELECT departments.department_name,
+       COUNT(employees.employee_id) AS employee_count
+FROM departments
+LEFT JOIN employees
+ON departments.department_id = employees.department_id
+GROUP BY departments.department_name;
+```
+
+## Output:
+
+
+<img width="942" height="421" alt="image" src="https://github.com/user-attachments/assets/dd7e604c-1af8-426a-913f-5fc7686de9bf" />
+
+
+
+## RESULT:
+Thus, the SQL queries to implement different types of joins have been executed successfully.
